@@ -741,6 +741,7 @@ Variants {
 
               // Close button
               NIconButton {
+                id: closeButton
                 visible: !notifWindow.isCompact
                 icon: "close"
                 tooltipText: I18n.tr("tooltips.dismiss-notification")
@@ -752,6 +753,25 @@ Variants {
 
                 onClicked: {
                   card.runAction("", true);
+                }
+              }
+
+              // Copy-to-clipboard button (local mod) — next to the dismiss button
+              NIconButton {
+                visible: !notifWindow.isCompact
+                icon: "copy"
+                tooltipText: "Copy to clipboard"
+                baseSize: Style.baseWidgetSize * 0.6
+                anchors.top: closeButton.top
+                anchors.right: closeButton.left
+                anchors.rightMargin: Style.marginXS
+
+                onClicked: {
+                  var t = (model.summary || "");
+                  if (model.body)
+                    t += (t ? "\n" : "") + model.body;
+                  // pass text as $1 so it can't be mis-parsed as a flag or mangled by the shell
+                  Quickshell.execDetached(["sh", "-c", 'printf "%s" "$1" | wl-copy', "_", t]);
                 }
               }
 

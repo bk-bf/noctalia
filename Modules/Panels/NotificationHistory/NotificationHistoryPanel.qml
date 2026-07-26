@@ -996,6 +996,20 @@ SmartPanel {
                               }
                             }
 
+                            // Copy button (local mod) — next to delete
+                            NIconButton {
+                              icon: "copy"
+                              tooltipText: "Copy to clipboard"
+                              baseSize: notificationDelegate.actionButtonSize
+
+                              onClicked: {
+                                var t = (model.summary || "");
+                                if (model.body)
+                                  t += (t ? "\n" : "") + model.body;
+                                Quickshell.execDetached(["sh", "-c", 'printf "%s" "$1" | wl-copy', "_", t]);
+                              }
+                            }
+
                             // Delete button
                             NIconButton {
                               icon: "trash"
