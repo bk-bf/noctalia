@@ -56,8 +56,15 @@ Singleton {
     onTriggered: root.isTransitioning = false
   }
 
+  // --- Accent override: swaps the primary accent while keep-awake is on, so the
+  // bar itself shows the state. Driven by IdleInhibitorService.isInhibited.
+  property bool accentOverride: false
+  property color accentOverrideColor: "#d2a6ff"
+
   // --- Key Colors: These are the main accent colors that define your app's style
-  property color mPrimary: defaultColors.mPrimary
+  // schemePrimary holds the color scheme's own value; mPrimary is what the UI reads.
+  property color schemePrimary: defaultColors.mPrimary
+  property color mPrimary: accentOverride ? accentOverrideColor : schemePrimary
   property color mOnPrimary: defaultColors.mOnPrimary
   property color mSecondary: defaultColors.mSecondary
   property color mOnSecondary: defaultColors.mOnSecondary
@@ -208,7 +215,7 @@ Singleton {
       if (!root.skipTransition) {
         startTransition();
       }
-      root.mPrimary = customColorsData.mPrimary;
+      root.schemePrimary = customColorsData.mPrimary;
     }
     function onMOnPrimaryChanged() {
       if (!root.skipTransition) {

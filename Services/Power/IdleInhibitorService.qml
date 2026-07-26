@@ -22,6 +22,10 @@ Singleton {
     Logger.i("IdleInhibitor", "Service started");
   }
 
+  // Tint the shell's primary accent while inhibited — an ambient, always-visible
+  // signal that idle timers are frozen, unlike the one-shot toast.
+  onIsInhibitedChanged: Color.accentOverride = isInhibited
+
   // Add an inhibitor
   function addInhibitor(id, reason = "Application request") {
     if (activeInhibitors.includes(id)) {
