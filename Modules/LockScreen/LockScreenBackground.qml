@@ -18,9 +18,19 @@ Item {
 
   // Request preprocessed wallpaper when lock screen becomes active or dimensions change
   Component.onCompleted: {
+    usePreloadedWallpaper();
     if (screen) {
       Qt.callLater(requestCachedWallpaper);
     }
+  }
+
+  onScreenChanged: usePreloadedWallpaper()
+
+  function usePreloadedWallpaper() {
+    if (!screen || resolvedWallpaperPath !== "" || Settings.data.wallpaper.useSolidColor) {
+      return;
+    }
+    resolvedWallpaperPath = WallpaperService.getProcessedWallpaper(screen.name);
   }
 
   onWidthChanged: {
@@ -115,7 +125,7 @@ Item {
     anchors.fill: parent
     fillMode: Image.PreserveAspectCrop
     source: resolvedWallpaperPath
-    cache: false
+    cache: true
     smooth: true
     mipmap: false
     antialiasing: true

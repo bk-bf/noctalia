@@ -58,6 +58,17 @@ Loader {
     onTriggered: root.active = false
   }
 
+  Variants {
+    model: Quickshell.screens
+
+    Image {
+      required property var modelData
+      visible: false
+      cache: true
+      source: Settings.data.wallpaper.useSolidColor ? "" : WallpaperService.getProcessedWallpaper(modelData.name)
+    }
+  }
+
   function scheduleUnloadAfterUnlock() {
     unloadAfterUnlockTimer.start();
   }
