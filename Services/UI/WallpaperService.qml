@@ -51,6 +51,29 @@ Singleton {
   // Emitted when a monitor's directory changes
   signal wallpaperListChanged(string screenName, int count)
 
+  property var processedWallpapers: ({})
+
+  onWallpaperProcessingComplete: function (screenName, path, cachedPath) {
+    const previous = processedWallpapers[screenName];
+    if (!cachedPath && previous && previous.path === path && previous.cachedPath) {
+      return;
+    }
+    const next = Object.assign({}, processedWallpapers);
+    next[screenName] = {
+      "path": path,
+      "cachedPath": cachedPath
+    };
+    processedWallpapers = next;
+  }
+
+  function getProcessedWallpaper(screenName) {
+    const entry = processedWallpapers[screenName];
+    if (!entry || !entry.cachedPath || entry.path !== getWallpaper(screenName)) {
+      return "";
+    }
+    return entry.cachedPath;
+  }
+
   // Emitted when available wallpapers list changes
 
   // Browse mode: track current browse path per screen (separate from root directory)
