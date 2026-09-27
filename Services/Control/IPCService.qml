@@ -295,6 +295,9 @@ Singleton {
   // Idle Inhibitor / Keep Awake
   IpcHandler {
     target: "idleInhibitor"
+    function status(): string {
+      return IdleInhibitorService.isInhibited ? "true" : "false";
+    }
     function toggle() {
       IdleInhibitorService.manualToggle();
     }
